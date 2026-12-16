@@ -68,6 +68,26 @@ GPT used `read` to inspect images and files, `shell` to process CT volumes and r
 </details>
 
 <details>
+<summary>Agent behavior</summary>
+
+How often did GPT-6.3 Astra use each approach? Each column counts sessions out of 100. A session can appear in several rows.
+
+| Activity | Simple prompt | Structured prompt |
+|:---|---:|---:|
+| Viewed axial images | 100 | 100 |
+| Viewed coronal images | 87 | 98 |
+| Viewed sagittal images | 94 | 100 |
+| Viewed curved or oblique reconstructions | 2 | 4 |
+| Rendered more views between image reads | 98 | 98 |
+| Analyzed voxel values or geometry in a region of interest | 67 | 81 |
+| Reported a size in mm or cm | 63 | 63 |
+| Printed a physical dimension computed from pixels | 9 | 15 |
+
+We matched image reads to the agent’s view logs and inspected commands and outputs. A computed dimension may describe a different structure from the one reported. These counts do not establish measurement accuracy.
+
+</details>
+
+<details>
 <summary>Evaluation protocol</summary>
 
 We selected 100 patients from [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE): 40 at random and 60 to cover less common findings. For each scan and prompt, GPT chose its own views in a [fresh session](benchmark/protocol/pilot-run.md#session-instructions) without access to the reference report.

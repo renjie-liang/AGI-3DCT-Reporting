@@ -256,5 +256,87 @@ const benchmark = {
       ],
       "unit": "count"
     }
+  ],
+  "behavior": [
+    {
+      "group": "Agent behavior",
+      "name": "Viewed axial images",
+      "n": 100,
+      "unit": "sessions",
+      "values": [
+        100,
+        100
+      ]
+    },
+    {
+      "group": "Agent behavior",
+      "name": "Viewed coronal images",
+      "n": 100,
+      "unit": "sessions",
+      "values": [
+        87,
+        98
+      ]
+    },
+    {
+      "group": "Agent behavior",
+      "name": "Viewed sagittal images",
+      "n": 100,
+      "unit": "sessions",
+      "values": [
+        94,
+        100
+      ]
+    },
+    {
+      "group": "Agent behavior",
+      "name": "Viewed curved or oblique reconstructions",
+      "n": 100,
+      "unit": "sessions",
+      "values": [
+        2,
+        4
+      ]
+    },
+    {
+      "group": "Agent behavior",
+      "name": "Rendered more views between image reads",
+      "n": 100,
+      "unit": "sessions",
+      "values": [
+        98,
+        98
+      ]
+    },
+    {
+      "group": "Agent behavior",
+      "name": "Analyzed voxel values or geometry in a region of interest",
+      "n": 100,
+      "unit": "sessions",
+      "values": [
+        67,
+        81
+      ]
+    },
+    {
+      "group": "Agent behavior",
+      "name": "Reported a size in mm or cm",
+      "n": 100,
+      "unit": "sessions",
+      "values": [
+        63,
+        63
+      ]
+    },
+    {
+      "group": "Agent behavior",
+      "name": "Printed a physical dimension computed from pixels",
+      "n": 100,
+      "unit": "sessions",
+      "values": [
+        9,
+        15
+      ]
+    }
   ]
 };

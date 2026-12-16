@@ -33,6 +33,12 @@
     <noscript>Enable JavaScript to explore the results, or read the tables on GitHub.</noscript>
     <section id="results" aria-label="Benchmark results"></section>
     <p class="caption">Scores measure agreement with reference reports or automated labels. Structured prompt results are provisional pending radiologist review of the examples.</p>
+    <details id="behavior">
+      <summary>Agent behavior</summary>
+      <p>Sessions out of 100 per prompt. Each session can count toward more than one activity.</p>
+      <div id="activities" class="panel scroll"></div>
+      <p class="caption">Based on image reads, view logs, commands and outputs. A calculated dimension may refer to a different structure from the one reported. These counts do not establish measurement accuracy.</p>
+    </details>
     <details id="protocol">
       <summary>Evaluation protocol</summary>
       <p>We selected 40 random and 60 enriched CT-RATE scans, one per patient. GPT chose its own views in a fresh session for each scan and prompt.</p>

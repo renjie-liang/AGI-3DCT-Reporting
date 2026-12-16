@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector)
-const {model, dataset, date, scans, metrics} = benchmark
+const {model, dataset, date, scans, metrics, behavior} = benchmark
 const featured = ['CE-F1','GREEN','CT-FineBench','CRIMSON','BLEU-1','Time']
   .map(name => metrics.find(m => m.name === name))
 const views = ['Overview', 'Graph', 'Table']
@@ -65,6 +65,10 @@ function render() {
     visible = visible.includes(i) ? [1-i] : [0,1]
   })
   const root = $('#results')
+  $('#activities').innerHTML = `<table><thead><tr><th>Activity</th>${visible.map(j =>
+    `<th>${prompts[j]}</th>`).join('')}</tr></thead><tbody>${behavior.map(m =>
+    `<tr><td>${m.name}</td>${visible.map(j => `<td>${m.values[j]}</td>`).join('')}</tr>`
+  ).join('')}</tbody></table>`
   if (view === 'Overview') {
     root.innerHTML = `<div class="grid">${featured.map(m =>
       `<button class="tile">${heading(m)}${plot(m,true)}</button>`).join('')}</div>`
@@ -85,7 +89,7 @@ function render() {
 
 const rows = [
   ['Model','Dataset','Evaluation','Group','Metric','Unit','Scans','Simple prompt','Structured prompt'],
-  ...metrics.map(m => [model,dataset,date,m.group,m.name,m.unit,m.n,...m.values])
+  ...[...metrics, ...behavior].map(m => [model,dataset,date,m.group,m.name,m.unit,m.n,...m.values])
 ]
 const csv = rows.map(row => row.map(value => `"${String(value ?? '').replaceAll('"','""')}"`).join(',')).join('\r\n')
 $('#download').href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)
