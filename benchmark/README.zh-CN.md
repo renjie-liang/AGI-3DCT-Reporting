@@ -74,7 +74,7 @@ GPT 使用 `read` 查看图像和文件，使用 `shell` 处理 CT 数据并生�
 
 - **CE-F1 和 [CRG](https://arxiv.org/abs/2505.17167)：** [RadBERT](https://doi.org/10.1148/ryai.210258) 每次读取 510 个正文词元，相邻窗口重叠 64 个。任一窗口预测概率达到 0.5，即判该标签为阳性。
 - **[GREEN](https://aclanthology.org/2024.findings-emnlp.21/)：** 保留报告全文，在 4,096 个词元的上下文内，将输出上限从 1,024 提高至 2,048 个词元。首次评分失败的报告均已重评。
-- **[CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) 和 CRIMSON：** 前者覆盖有公开问题的 95 例，后者纳入两种提示均获有效评分的 93 例。两者均由 GPT-6.3 Astra 评分，可能偏向自身生成的报告。
+- **[CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) 和 [CRIMSON](https://arxiv.org/abs/2603.06183)：** 前者覆盖有公开问题的 95 例，后者纳入两种提示均获有效评分的 93 例。两者均由 GPT-6.3 Astra 评分，可能偏向自身生成的报告。
 
 评分反映与参考报告或标签的一致性，不代表诊断准确率。翻译示例尚待放射科医生审核，结构化提示结果为初步结果。
 

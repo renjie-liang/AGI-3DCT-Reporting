@@ -74,7 +74,7 @@ We selected 100 patients from [CT-RATE](https://huggingface.co/datasets/ibrahimh
 
 - **CE-F1 and [CRG](https://arxiv.org/abs/2505.17167):** [RadBERT](https://doi.org/10.1148/ryai.210258) read 510-token windows with 64-token overlap. A label counted as positive if any window scored at least 0.5.
 - **[GREEN](https://aclanthology.org/2024.findings-emnlp.21/):** We kept full reports and raised the output limit from 1,024 to 2,048 tokens within a 4,096-token context. We reran failed judgments.
-- **[CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) and CRIMSON:** We scored 95 scans with published questions and 93 with valid paired judgments, respectively. GPT-6.3 Astra judged both and may favor its own reports.
+- **[CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) and [CRIMSON](https://arxiv.org/abs/2603.06183):** We scored 95 scans with published questions and 93 with valid paired judgments, respectively. GPT-6.3 Astra judged both and may favor its own reports.
 
 Scores measure reference agreement, not diagnostic accuracy. Structured results remain provisional pending radiologist review of the translated examples.
 
