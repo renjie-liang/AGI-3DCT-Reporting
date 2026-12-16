@@ -31,7 +31,12 @@ text.simple,text.structured{font-size:16px}path.grid{fill:none;stroke:#d0d7de}
 <text class="simple" x="51" y="112.3134">35.69</text><text class="structured" x="117" y="140.4502">35.57</text>
 <text x="83" y="183">2026 年 12 月</text></g>
 <g transform="translate(450 0)"><text class="title" x="75" y="24">CRIMSON</text>
-<text x="75" y="107">待完成</text>
+<path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
+<path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
+<path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
+<path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
+<circle class="simple" cx="76" cy="151.4778" r="5"/><path class="structured" d="M90 148.419l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="142.4778">9.23</text><text class="structured" x="117" y="145.419">6.65</text>
 <text x="83" y="183">2026 年 12 月</text></g>
 <g transform="translate(600 0)"><text class="title" x="75" y="24">BLEU-1</text>
 <path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>

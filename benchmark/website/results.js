@@ -81,14 +81,14 @@ const benchmark = {
     {
       "name": "CRIMSON",
       "group": "LLM-as-Judge",
-      "n": null,
+      "n": 93,
       "values": [
-        null,
-        null
+        "9.23",
+        "6.65"
       ],
       "unit": "points",
       "featured": true,
-      "note": "No verified aggregate yet. Missing scores are not treated as zeros."
+      "note": "93 paired scans. Nine judgments reused predicted finding IDs in all three attempts and were excluded as missing."
     },
     {
       "name": "CT-FineBench",

@@ -7,7 +7,7 @@
 
 ## Results
 
-[![Simple vs structured: CE-F1 57.04 vs 55.57; GREEN 23.36 vs 24.07; CT-FineBench 35.69 vs 35.57; CRIMSON pending; BLEU-1 25.11 vs 34.46; median time 145 vs 179 seconds per report.](benchmark/assets/timeline-en.svg)](https://renjie-liang.github.io/AGI-3DCT-Reporting/)
+[![Simple vs structured: CE-F1 57.04 vs 55.57; GREEN 23.36 vs 24.07; CT-FineBench 35.69 vs 35.57; CRIMSON 9.23 vs 6.65; BLEU-1 25.11 vs 34.46; median time 145 vs 179 seconds per report.](benchmark/assets/timeline-en.svg)](https://renjie-liang.github.io/AGI-3DCT-Reporting/)
 
 In December 2026, we tested GPT-6.3 Astra on 100 chest CT scans from CT-RATE. The [simple prompt](benchmark/protocol/prompt.txt) asked GPT to describe its findings and summarize its conclusions. The [structured prompt](benchmark/protocol/p2-chest-v2.txt) added ten anatomical sections, guidance on reporting uncertainty and three example reports. CT-FineBench covers 95 scans.
 
@@ -29,7 +29,7 @@ In December 2026, we tested GPT-6.3 Astra on 100 chest CT scans from CT-RATE. Th
     <tr><td></td><td>F1RadGraph (partial)</td><td align="right">10.65</td><td align="right">10.79</td></tr>
     <tr><td></td><td>RaTEScore</td><td align="right">56.88</td><td align="right">59.52</td></tr>
     <tr><td>LLM-as-Judge</td><td>GREEN</td><td align="right">23.36</td><td align="right">24.07</td></tr>
-    <tr><td></td><td>CRIMSON</td><td align="right">Pending</td><td align="right">Pending</td></tr>
+    <tr><td></td><td>CRIMSON (93 paired scans)</td><td align="right">9.23</td><td align="right">6.65</td></tr>
     <tr><td></td><td>CT-FineBench (95 scans)</td><td align="right">35.69</td><td align="right">35.57</td></tr>
     <tr><td>Text Similarity</td><td>BLEU-1</td><td align="right">25.11</td><td align="right">34.46</td></tr>
     <tr><td></td><td>BLEU-2</td><td align="right">12.19</td><td align="right">16.95</td></tr>
@@ -81,6 +81,8 @@ We compared both prompts against the same English reference reports and dataset 
 - Windowed CE-F1 and CRG. To include findings beyond [RadBERT](https://doi.org/10.1148/ryai.210258)’s first 512 tokens, we split Findings and Impression together into windows of 510 content tokens plus two special tokens, with a 64-token overlap. For each of CT-RATE’s 18 labels, a probability of at least 0.5 in any window counted as positive for the report. We compared these predictions with CT-RATE’s automated labels. We weighted each label’s F1 by its positive case count and calculated [CRG](https://arxiv.org/abs/2505.17167) from pooled error counts.
 - Full-report [GREEN](https://aclanthology.org/2024.findings-emnlp.21/). We removed the 300-word limit per report and raised the [CheapCT](https://github.com/renjie-liang/CheapCT/tree/ed337d06e8fc0361ea1602cfbf98fab862620a83) generation limit from 1,024 to 2,048 new tokens, subject to the model’s 4,096-token context. We kept both reports intact. The first pass yielded 82 complete pairs. We retried 17 early stops with a 64-token minimum and four length-limit failures with a repetition penalty of 1.05. The displayed scores include all 100 pairs.
 - Other metrics. BERTScore used 510-token chunks for long inputs; RaTEScore used complete entities. [CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) had questions for 95 scans. We averaged answers within each report, then weighted reports equally. CT-FineBench and CRIMSON use GPT-6.3 Astra as judge, which may favor its own reports.
+
+- CRIMSON. The judge returned valid matches for 96 simple and 95 structured reports. Nine judgments reused predicted finding IDs on all three attempts. We left these scores missing and compared the 93 scans with valid scores for both prompts.
 
 We estimated 95% intervals for the paired differences by resampling patients within each sampling group 2,000 times.
 
