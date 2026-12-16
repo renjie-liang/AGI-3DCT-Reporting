@@ -1,4 +1,4 @@
-"""Reconstruct the 100-examination subset from the pinned CT-RATE hybrid cohort."""
+"""Reconstruct the 200-examination subset from the pinned CT-RATE hybrid cohort."""
 import hashlib
 from pathlib import Path
 
@@ -14,7 +14,7 @@ def subset(path):
     )
     ordered = cohort.sort_values("rank")
     batches = []
-    for i in range(5):
+    for i in range(10):
         random = ordered[ordered.random_arm].iloc[8*i:8*(i+1)]
         enriched = ordered[~ordered.random_arm].iloc[12*i:12*(i+1)]
         batches.append(pd.concat([random, enriched]).sort_values("rank"))

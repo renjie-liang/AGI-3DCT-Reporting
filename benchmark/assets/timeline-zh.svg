@@ -11,48 +11,48 @@ text.simple,text.structured{font-size:16px}path.grid{fill:none;stroke:#d0d7de}
 <path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
 <path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
 <path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
-<circle class="simple" cx="76" cy="96.9744" r="5"/><path class="structured" d="M90 92.6502l6 6 -6 6 -6 -6Z"/>
-<text class="simple" x="51" y="87.9744">57.04</text><text class="structured" x="117" y="117.6502">55.57</text>
+<circle class="simple" cx="76" cy="95.3214" r="5"/><path class="structured" d="M90 91.9776l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="86.3214">58.49</text><text class="structured" x="117" y="116.9776">56.16</text>
 <text x="83" y="183">2026 年 12 月</text></g>
 <g transform="translate(150 0)"><text class="title" x="75" y="24">GREEN</text>
 <path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
 <path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
 <path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
 <path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
-<circle class="simple" cx="76" cy="135.3696" r="5"/><path class="structured" d="M90 128.5602l6 6 -6 6 -6 -6Z"/>
-<text class="simple" x="51" y="126.36959999999999">23.36</text><text class="structured" x="117" y="153.5602">24.07</text>
+<circle class="simple" cx="76" cy="134.6856" r="5"/><path class="structured" d="M90 128.1384l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="125.6856">23.96</text><text class="structured" x="117" y="153.1384">24.44</text>
 <text x="83" y="183">2026 年 12 月</text></g>
 <g transform="translate(300 0)"><text class="title" x="75" y="24">CT-FineBench</text>
 <path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
 <path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
 <path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
 <path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
-<circle class="simple" cx="76" cy="121.3134" r="5"/><path class="structured" d="M90 115.4502l6 6 -6 6 -6 -6Z"/>
-<text class="simple" x="51" y="112.3134">35.69</text><text class="structured" x="117" y="140.4502">35.57</text>
+<circle class="simple" cx="76" cy="121.701" r="5"/><path class="structured" d="M90 116.0886l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="112.701">35.35</text><text class="structured" x="117" y="141.08859999999999">35.01</text>
 <text x="83" y="183">2026 年 12 月</text></g>
 <g transform="translate(450 0)"><text class="title" x="75" y="24">CRIMSON</text>
 <path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
 <path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
 <path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
 <path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
-<circle class="simple" cx="76" cy="151.4778" r="5"/><path class="structured" d="M90 148.419l6 6 -6 6 -6 -6Z"/>
-<text class="simple" x="51" y="142.4778">9.23</text><text class="structured" x="117" y="145.419">6.65</text>
+<circle class="simple" cx="76" cy="148.1148" r="5"/><path class="structured" d="M90 147.2448l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="139.1148">12.18</text><text class="structured" x="117" y="144.2448">7.68</text>
 <text x="83" y="183">2026 年 12 月</text></g>
 <g transform="translate(600 0)"><text class="title" x="75" y="24">BLEU-1</text>
 <path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
 <path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
 <path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
 <path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
-<circle class="simple" cx="76" cy="133.3746" r="5"/><path class="structured" d="M90 116.7156l6 6 -6 6 -6 -6Z"/>
-<text class="simple" x="51" y="124.37459999999999">25.11</text><text class="structured" x="117" y="141.7156">34.46</text>
+<circle class="simple" cx="76" cy="134.0358" r="5"/><path class="structured" d="M90 117.2286l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="125.0358">24.53</text><text class="structured" x="117" y="142.2286">34.01</text>
 <text x="83" y="183">2026 年 12 月</text></g>
 <g transform="translate(750 0)"><text class="title" x="75" y="24">耗时 ↓</text>
 <path class="grid" d="M32 162.0H144"/><text x="15" y="167.0">0</text>
 <path class="grid" d="M32 105.0H144"/><text x="15" y="110.0">100</text>
 <path class="grid" d="M32 48.0H144"/><text x="15" y="53.0">200</text>
 <path class="grid" stroke-dasharray="3 4" d="M88 48V162"/>
-<circle class="simple" cx="81" cy="79.35" r="5"/><path class="structured" d="M95 53.97l6 6 -6 6 -6 -6Z"/>
-<text class="simple" x="59" y="97.35">145 秒</text><text class="structured" x="119" y="50.97">179 秒</text>
+<circle class="simple" cx="81" cy="79.92" r="5"/><path class="structured" d="M95 55.11l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="59" y="97.92">144 秒</text><text class="structured" x="119" y="52.11">177 秒</text>
 <text x="88" y="183">2026 年 12 月</text></g>
 <text class="title" x="232" y="215">GPT-6.3 Astra</text><g transform="translate(96 0)"><circle class="simple" cx="283" cy="210" r="5"/><text class="simple" x="351" y="215">简短提示</text>
 <path class="structured" d="M458 204l6 6 -6 6 -6 -6Z"/><text class="structured" x="544" y="215">结构化提示</text></g></g></svg>

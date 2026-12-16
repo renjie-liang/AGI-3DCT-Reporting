@@ -38,13 +38,13 @@
     <p class="caption" data-zh="评分反映与参考报告或自动标签的一致性。示例尚待放射科医生审核，结构化提示结果为初步结果。">Scores measure agreement with reference reports or automated labels. Structured prompt results are provisional pending radiologist review of the examples.</p>
     <details id="behavior">
       <summary data-zh="智能体行为">Agent behavior</summary>
-      <p data-zh="每种提示各有 100 次会话。同一次会话可计入多行。">Sessions out of 100 per prompt. Each session can count toward more than one activity.</p>
+      <p data-zh="每种提示各有 200 次会话。同一次会话可计入多行。">Sessions out of 200 per prompt. Each session can count toward more than one activity.</p>
       <div id="activities" class="panel scroll"></div>
       <p class="caption" data-zh="统计依据包括图像读取记录、阅片日志、执行命令及输出。代码计算的尺寸与报告中的数值未必对应同一结构，这些统计不能说明测量是否准确。">Based on image reads, view logs, commands and outputs. A calculated dimension may refer to a different structure from the one reported. These counts do not establish measurement accuracy.</p>
     </details>
     <details id="protocol">
       <summary data-zh="评测方案">Evaluation protocol</summary>
-      <p data-zh="从 CT-RATE 随机抽取 40 例，另选 60 例以覆盖较少见的影像表现，每位患者仅纳入一次检查。GPT 在每例检查和每种提示的独立会话中自主选择视图。">We selected 40 random and 60 enriched CT-RATE scans, one per patient. GPT chose its own views in a fresh session for each scan and prompt.</p>
+      <p data-zh="从 CT-RATE 随机抽取 80 例，另选 120 例以覆盖较少见的影像表现，每位患者仅纳入一次检查。GPT 在每例检查和每种提示的独立会话中自主选择视图。">We selected 80 random and 120 enriched CT-RATE scans, one per patient. GPT chose its own views in a fresh session for each scan and prompt.</p>
       <p data-zh="CE-F1 和 CRG 使用 RadBERT 滑动窗口。GREEN 评测完整报告，最多输出 2,048 个词元。CT-FineBench 和 CRIMSON 均由 GPT-6.3 Astra 评分，可能偏向自身生成的报告。">CE-F1 and CRG used overlapping RadBERT windows. GREEN evaluated full reports with up to 2,048 output tokens. GPT-6.3 Astra judged CT-FineBench and CRIMSON and may favor its own reports.</p>
       <a data-zh="评分细节（英文）↗" href="https://github.com/renjie-liang/AGI-3DCT-Reporting/blob/main/benchmark/protocol/pilot-run.md">Scoring details ↗</a>
     </details>
