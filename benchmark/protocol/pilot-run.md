@@ -17,8 +17,22 @@ Run `python select_ctrate.py --download` and then `python select_subset.py`.
 The second command verifies the frozen hybrid cohort before writing the 100 rows
 to `results/validation_hybrid/subset.csv`. Keep `data/` and `results/` private.
 
+## Scoring details
+
+We compared predictions against the same English reports and 18 automated CT-RATE labels.
+CE-F1 weights each label by its positive case count. CRG uses pooled error counts.
+BERTScore used 510-token chunks and RaTEScore used complete entities.
+We averaged CT-FineBench answers within reports, then weighted reports equally.
+CRIMSON yielded 96 valid simple and 95 valid structured scores. Nine judgments reused
+predicted finding IDs on all three attempts. We compared only the 93 complete pairs.
+Some generation sessions ran concurrently, which may affect timing.
+Each attachment may contain multiple slices. The original translated examples may contain
+translation artifacts.
+
 ## GREEN
 
 Apply [the evaluation patch](../code/cheapct-green.patch) to
 [CheapCT](https://github.com/renjie-liang/CheapCT/tree/ed337d06e8fc0361ea1602cfbf98fab862620a83).
-See the [evaluation protocol](../../README.md#results) for retry settings.
+We removed the 300-word cap per report. The first pass yielded 82 complete pairs.
+We retried 17 early stops with a 64-token minimum and four length-limit failures
+with a repetition penalty of 1.05. The reported scores cover all 100 pairs.

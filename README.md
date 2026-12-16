@@ -70,27 +70,12 @@ GPT used `read` to inspect images and files, `shell` to process CT volumes and r
 <details>
 <summary>Evaluation protocol</summary>
 
-#### 1. Overview
+We selected 100 patients from [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE): 40 at random and 60 to cover less common findings. For each scan and prompt, GPT chose its own views in a [fresh session](benchmark/protocol/pilot-run.md#session-instructions) without access to the reference report.
 
-We selected one chest CT scan per patient from [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE): 40 at random and 60 to improve coverage of less common findings. We ran both prompts on each scan, producing 200 reports. Following our [session instructions](benchmark/protocol/pilot-run.md#session-instructions), GPT started each report in a fresh session and used Python and an image viewer to choose slices, planes and display settings. It had no access to the patient’s reference report.
+- **CE-F1 and [CRG](https://arxiv.org/abs/2505.17167):** [RadBERT](https://doi.org/10.1148/ryai.210258) read 510-token windows with 64-token overlap. A label counted as positive if any window scored at least 0.5.
+- **[GREEN](https://aclanthology.org/2024.findings-emnlp.21/):** We kept full reports and raised the output limit from 1,024 to 2,048 tokens within a 4,096-token context. We retried 21 failed judgments with adjusted decoding.
+- **[CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) and CRIMSON:** We scored 95 scans with published questions and 93 with valid paired judgments, respectively. GPT-6.3 Astra judged both and may favor its own reports.
 
-We compared both prompts against the same English reference reports and dataset labels. These scores measure agreement with those sources. Clinical accuracy requires independent review of the scans. Some sessions ran concurrently, which may affect timing. One image attachment can contain many slices.
-
-#### 2. Metric-specific settings
-
-- Windowed CE-F1 and CRG. To include findings beyond [RadBERT](https://doi.org/10.1148/ryai.210258)’s first 512 tokens, we split Findings and Impression together into windows of 510 content tokens plus two special tokens, with a 64-token overlap. For each of CT-RATE’s 18 labels, a probability of at least 0.5 in any window counted as positive for the report. We compared these predictions with CT-RATE’s automated labels. We weighted each label’s F1 by its positive case count and calculated [CRG](https://arxiv.org/abs/2505.17167) from pooled error counts.
-- Full-report [GREEN](https://aclanthology.org/2024.findings-emnlp.21/). We removed the 300-word limit per report and raised the [CheapCT](https://github.com/renjie-liang/CheapCT/tree/ed337d06e8fc0361ea1602cfbf98fab862620a83) generation limit from 1,024 to 2,048 new tokens, subject to the model’s 4,096-token context. We kept both reports intact. The first pass yielded 82 complete pairs. We retried 17 early stops with a 64-token minimum and four length-limit failures with a repetition penalty of 1.05. The displayed scores include all 100 pairs.
-- Other metrics. BERTScore used 510-token chunks for long inputs; RaTEScore used complete entities. [CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) had questions for 95 scans. We averaged answers within each report, then weighted reports equally. CT-FineBench and CRIMSON use GPT-6.3 Astra as judge, which may favor its own reports.
-
-- CRIMSON. The judge returned valid matches for 96 simple and 95 structured reports. Nine judgments reused predicted finding IDs on all three attempts. We left these scores missing and compared the 93 scans with valid scores for both prompts.
-
-We estimated 95% intervals for the paired differences by resampling patients within each sampling group 2,000 times.
-
-| Metric | Simple | Structured | Difference in points (structured − simple, 95% interval) |
-|:---|---:|---:|---:|
-| CE-F1 | 57.04 | 55.57 | −1.47 (−4.39 to +1.51) |
-| CRG | 46.69 | 46.39 | −0.30 (−1.74 to +1.07) |
-
-We preserved CT-RATE’s translated English examples for reproducibility. Some wording reflects translation artifacts. Structured prompt results are provisional pending radiologist review of these examples.
+Scores measure reference agreement, not diagnostic accuracy. Structured results remain provisional pending radiologist review of the translated examples.
 
 </details>

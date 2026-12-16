@@ -35,10 +35,9 @@
     <p class="caption">Scores measure agreement with reference reports or automated labels. Structured prompt results are provisional pending radiologist review of the examples.</p>
     <details id="protocol">
       <summary>Evaluation protocol</summary>
-      <p>We selected one scan per patient from <a href="https://huggingface.co/datasets/ibrahimhamamci/CT-RATE">CT-RATE</a>: 40 at random and 60 to improve coverage of less common findings. Each prompt ran in a fresh session with access to the scan, Python and an image viewer. The agent chose the slices, planes and display settings.</p>
-      <p>The simple prompt requested Findings and Impression. The structured prompt added ten anatomical sections, instructions for reporting uncertainty and three examples from unrelated training scans.</p>
-      <p>We used overlapping RadBERT windows for CE-F1 and CRG. GREEN used full reports and up to 2,048 output tokens within a 4,096-token context. CT-FineBench and CRIMSON use GPT-6.3 Astra as judge, which may favor its own reports.</p>
-      <a href="https://github.com/renjie-liang/AGI-3DCT-Reporting#results">Full methods and paired intervals ↗</a>
+      <p>We selected 40 random and 60 enriched CT-RATE scans, one per patient. GPT chose its own views in a fresh session for each scan and prompt.</p>
+      <p>CE-F1 and CRG used overlapping RadBERT windows. GREEN evaluated full reports with up to 2,048 output tokens. GPT-6.3 Astra judged CT-FineBench and CRIMSON and may favor its own reports.</p>
+      <a href="https://github.com/renjie-liang/AGI-3DCT-Reporting/blob/main/benchmark/protocol/pilot-run.md">Scoring details ↗</a>
     </details>
   </main>
 </body>
