@@ -9,7 +9,7 @@ const translations = {
   'Label recall':'标签召回率', 'F1RadGraph (partial)':'F1RadGraph（部分匹配）',
   'LLM-as-Judge':'大语言模型评判', 'Text Similarity':'文本相似度',
   'Median per report':'每份报告的中位数', 'Image attachments':'图像附件数',
-  'Tool calls':'工具调用次数', 'Calls per 100 reports':'每 100 份报告的调用总次数',
+  'Tool calls':'工具调用次数', 'Total calls across 200 reports':'200 份报告的调用总次数',
   'All tools':'全部工具', 'Agent behavior':'智能体行为', 'Viewed axial images':'查看轴位图像',
   'Viewed coronal images':'查看冠状位图像', 'Viewed sagittal images':'查看矢状位图像',
   'Viewed curved or oblique reconstructions':'查看曲面或斜位重建图像',
@@ -20,10 +20,10 @@ const translations = {
   points:'分', seconds:'秒', count:'数量', sessions:'会话数'
 }
 const notes = {
-  'CE-F1':'使用滑动窗口评估 18 项标签的一致性。结构化提示与简短提示的分差为 −1.47 分（95% 区间：−4.39 至 +1.51）。',
-  GREEN:'包括调整解码参数后重新评测的 21 份报告。',
-  CRIMSON:'93 例配对检查。另有 9 份报告的三次评分均重复使用了预测所见编号，按缺失处理。',
-  'CT-FineBench':'覆盖有公开问题的全部 95 例，每种提示各评测 2,376 道题。',
+  'CE-F1':'使用滑动窗口评估 18 项标签的一致性。结构化提示与简短提示的分差为 −2.33 分（95% 区间：−4.56 至 −0.18）。',
+  GREEN:'包括调整解码参数后重新评测的 33 份报告。',
+  CRIMSON:'189 例配对检查。14 份报告经三次评分仍未通过校验，按缺失处理。',
+  'CT-FineBench':'覆盖有公开问题的全部 189 例，每种提示各评测 4,784 道题。',
   'BLEU-1':'在整个语料库上计算生成报告与英文参考报告的单词重合度。',
   Time:'每份报告的耗时中位数，单位为秒。部分会话并发运行，可能影响耗时。'
 }
