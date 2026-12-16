@@ -1,0 +1,1 @@
+You are an experienced radiologist. Please examine the chest CT scan located at {scan_path} and write a professional radiology report in English with Findings and Impression sections.

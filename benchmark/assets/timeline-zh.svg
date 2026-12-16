@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="226" viewBox="0 0 900 226">
+<style>
+text{font:14px Arial,"PingFang SC",sans-serif;fill:#576575;text-anchor:middle}
+.title{font-weight:bold;font-size:14px;fill:#1f2937}.simple,.structured{fill:#007c70}
+text.simple,text.structured{font-size:16px}path.grid{fill:none;stroke:#d0d7de}
+@media(prefers-color-scheme:dark){text{fill:#afbdce}.title{fill:#e6edf3}.simple,.structured{fill:#48dcc7}path.grid{stroke:#353e49}}
+</style>
+<g>
+<g transform="translate(0 0)"><text class="title" x="75" y="24">CE-F1</text>
+<path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
+<path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
+<path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
+<path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
+<circle class="simple" cx="76" cy="96.9744" r="5"/><path class="structured" d="M90 92.6502l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="87.9744">57.04</text><text class="structured" x="117" y="117.6502">55.57</text>
+<text x="83" y="183">2026 年 12 月</text></g>
+<g transform="translate(150 0)"><text class="title" x="75" y="24">GREEN</text>
+<path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
+<path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
+<path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
+<path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
+<circle class="simple" cx="76" cy="135.3696" r="5"/><path class="structured" d="M90 128.5602l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="126.36959999999999">23.36</text><text class="structured" x="117" y="153.5602">24.07</text>
+<text x="83" y="183">2026 年 12 月</text></g>
+<g transform="translate(300 0)"><text class="title" x="75" y="24">CT-FineBench</text>
+<path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
+<path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
+<path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
+<path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
+<circle class="simple" cx="76" cy="121.3134" r="5"/><path class="structured" d="M90 115.4502l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="112.3134">35.69</text><text class="structured" x="117" y="140.4502">35.57</text>
+<text x="83" y="183">2026 年 12 月</text></g>
+<g transform="translate(450 0)"><text class="title" x="75" y="24">CRIMSON</text>
+<text x="75" y="107">待完成</text>
+<text x="83" y="183">2026 年 12 月</text></g>
+<g transform="translate(600 0)"><text class="title" x="75" y="24">BLEU-1</text>
+<path class="grid" d="M30 48.0H144"/><text x="14" y="53.0">100</text>
+<path class="grid" d="M30 105.0H144"/><text x="14" y="110.0">50</text>
+<path class="grid" d="M30 162.0H144"/><text x="14" y="167.0">0</text>
+<path class="grid" stroke-dasharray="3 4" d="M83 48V162"/>
+<circle class="simple" cx="76" cy="133.3746" r="5"/><path class="structured" d="M90 116.7156l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="51" y="124.37459999999999">25.11</text><text class="structured" x="117" y="141.7156">34.46</text>
+<text x="83" y="183">2026 年 12 月</text></g>
+<g transform="translate(750 0)"><text class="title" x="75" y="24">耗时 ↓</text>
+<path class="grid" d="M32 162.0H144"/><text x="15" y="167.0">0</text>
+<path class="grid" d="M32 105.0H144"/><text x="15" y="110.0">100</text>
+<path class="grid" d="M32 48.0H144"/><text x="15" y="53.0">200</text>
+<path class="grid" stroke-dasharray="3 4" d="M88 48V162"/>
+<circle class="simple" cx="81" cy="79.35" r="5"/><path class="structured" d="M95 53.97l6 6 -6 6 -6 -6Z"/>
+<text class="simple" x="59" y="97.35">145 秒</text><text class="structured" x="119" y="50.97">179 秒</text>
+<text x="88" y="183">2026 年 12 月</text></g>
+<text class="title" x="232" y="215">GPT-6.3 Astra</text><g transform="translate(96 0)"><circle class="simple" cx="283" cy="210" r="5"/><text class="simple" x="351" y="215">简短提示</text>
+<path class="structured" d="M458 204l6 6 -6 6 -6 -6Z"/><text class="structured" x="544" y="215">结构化提示</text></g></g></svg>

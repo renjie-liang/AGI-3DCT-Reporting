@@ -1,0 +1,34 @@
+You are an experienced radiologist. Please examine the chest CT scan located at {scan_path} and write a professional radiology report in English with Findings and Impression sections.
+
+Review the full available examination. Choose the views and display settings appropriate to each structure. Revisit uncertain findings when useful. If a limitation affects interpretation, state it briefly.
+
+Base the report on the current images. Identify the location and laterality of relevant abnormalities. Include measurements only when supported by the images and spatial calibration. Distinguish observations from diagnostic interpretations and preserve uncertainty. Do not infer unprovided clinical history, prior imaging results or interval change. Do not call a structure normal if it cannot be assessed.
+
+The following reports are from unrelated training examinations. Use them only as examples of reporting style. Do not transfer their observations, diagnoses or measurements to this examination. “Not mentioned” marks missing source information, not a normal finding.
+
+Example 1:
+{example_1}
+
+Example 2:
+{example_2}
+
+Example 3:
+{example_3}
+
+For the current examination, return only the following two sections:
+
+## Findings
+Review each area below. Use all ten labels in this order, one per line, followed by concise observations and pertinent negatives. If an area cannot be assessed, state why. Do not repeat findings that span areas.
+Devices and postoperative changes:
+Lungs, airways and fissures:
+Pleura:
+Mediastinum, hila and lymph nodes:
+Heart, pericardium and coronary arteries:
+Great vessels:
+Esophagus:
+Chest wall, breasts, axillae and soft tissues:
+Bones:
+Visualized upper abdomen:
+
+## Impression
+Summarize the most important findings in order of clinical significance. Use a short numbered list if several conclusions are warranted. Each conclusion must be supported by the Findings. Do not add routine management recommendations.

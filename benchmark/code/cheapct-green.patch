@@ -1,0 +1,105 @@
+diff --git a/llm_engine/vendor/shared/metrics/medical/green_score/utils.py b/llm_engine/vendor/shared/metrics/medical/green_score/utils.py
+index 9e118a7..9a1521d 100755
+--- a/llm_engine/vendor/shared/metrics/medical/green_score/utils.py
++++ b/llm_engine/vendor/shared/metrics/medical/green_score/utils.py
+@@ -5,7 +5,6 @@ import sys
+ from sklearn.metrics import silhouette_score
+ from sklearn.cluster import KMeans
+ from sklearn import preprocessing
+-from sentence_transformers import SentenceTransformer
+ from scipy.spatial import distance
+ import numpy as np
+ 
+@@ -58,6 +57,7 @@ def compute_kmeans(sentences):
+             - kmeans (KMeans): The KMeans object with the optimal number of clusters determined.
+     """
+     # sentence embeddings
++    from sentence_transformers import SentenceTransformer
+     model = SentenceTransformer("sentence-transformers/paraphrase-mpnet-base-v2")
+     embeddings = model.encode(sentences)
+     # normalize the embeddings for equivalent computation of the cosine distance
+@@ -183,7 +183,7 @@ def clean_responses(response):
+     return response.replace("</s>", "").replace("<unk>", "")
+ 
+ 
+-def make_prompt(text1, text2, max_len=300):
++def make_prompt(text1, text2, max_len=None):
+     """
+     Creates a prompt for evaluating the accuracy of a candidate radiology report in comparison to a reference radiology report.
+ 
+diff --git a/vllm_eval/green_vllm.py b/vllm_eval/green_vllm.py
+index f6c804a..2d46aa2 100644
+--- a/vllm_eval/green_vllm.py
++++ b/vllm_eval/green_vllm.py
+@@ -42,7 +42,7 @@ class GREENvLLM(GREEN):
+     """GREEN with the LLM served by vLLM. Reuses GREEN.__init__ verbatim (categories, sub_categories, chat template,
+     tokenizer) by stubbing out the HF model load, then attaches a vLLM engine and overrides only inference."""
+ 
+-    def __init__(self, model_name, output_dir=".", max_new=1024, max_total=0, rep_penalty=1.1,
++    def __init__(self, model_name, output_dir=".", max_new=2048, max_total=0, rep_penalty=1.0,
+                  gpu_mem=0.85, max_model_len=4096):
+         orig = gmod.AutoModelForCausalLM.from_pretrained
+         gmod.AutoModelForCausalLM.from_pretrained = lambda *a, **k: types.SimpleNamespace(eval=lambda: None)
+@@ -52,8 +52,8 @@ class GREENvLLM(GREEN):
+             gmod.AutoModelForCausalLM.from_pretrained = orig
+         self.model = None  # drop the stub
+         self.cpu = False
+-        # max_total>0: per-sample new = max_total - prompt_len (replicates HF's max_length TOTAL cap, for A/B only).
+-        # else (default): fixed max_new new tokens -> untruncated for GREEN's ~880-token analyses + memory-safe.
++        if max_total or not 0 < max_model_len <= 4096 or max_new < 1024:
++            raise ValueError("Use full reports, at least 1024 new tokens and native context <=4096")
+         self.max_new, self.max_total, self.rep_penalty = int(max_new), int(max_total), float(rep_penalty)
+         self.max_model_len = int(max_model_len)
+         ml = max(max_model_len, self.max_total + 256) if self.max_total > 0 else max_model_len
+@@ -69,19 +69,24 @@ class GREENvLLM(GREEN):
+             s = self.tokenizer.apply_chat_template([{"from": "human", "value": p}, {"from": "gpt", "value": ""}],
+                                                    tokenize=False, add_generation_prompt=True)
+             ids = self.tokenizer(s)["input_ids"]
+-            mt = max(1, self.max_total - len(ids)) if self.max_total > 0 else self.max_new
+-            # guard: a few report pairs build a GREEN prompt > the model's 4096 context; truncate the input to fit
+-            # (keep the HEAD — GREEN's instruction + error-category list live there; drop the report tail, matching
+-            # HF tokenizer truncation_side="right") so one over-long pair can't VLLMValidationError the whole job.
+-            budget = self.max_model_len - mt
+-            if len(ids) > budget:
+-                ids = ids[:budget]
++            mt = min(self.max_new, self.max_model_len - len(ids))
++            if mt < 1024:
++                raise ValueError(f"Pair {len(plens)}: {len(ids)} prompt tokens; insufficient context")
+             prompts_in.append(TokensPrompt(prompt_token_ids=ids))
+             # repetition_penalty breaks the GREEN model's greedy repetition loops (a ~3-5% degeneracy that otherwise
+             # never emits EOS and parses to green=0, injecting noise). >1.0 diverges from stock GREEN; documented.
+             sps.append(SamplingParams(temperature=0.0, max_tokens=mt, repetition_penalty=self.rep_penalty))
+             plens.append(len(ids))
+         outs = self.llm.generate(prompts_in, sps, use_tqdm=False)  # vLLM 0.26 pbar hits ZeroDivisionError; keep off
++        import re
++        if len(outs) != len(plens):
++            raise ValueError("Incomplete GREEN batch")
++        for i, out in enumerate(outs):
++            result = out.outputs[0]
++            if (result.finish_reason != "stop"
++                    or "[Clinically Significant Errors]:" not in result.text
++                    or not re.search(r"\[Matched Findings\]:\s*(?:\d+\.|No\b)", result.text)):
++                raise ValueError(f"Pair {i}: incomplete GREEN response ({result.finish_reason})")
+         self.completions = [clean_responses(o.outputs[0].text) for o in outs]
+         self.out_lens = [len(o.outputs[0].token_ids) for o in outs]
+         self.prompts = list(self.dataset["prompt"])
+@@ -116,7 +121,7 @@ def main():
+     ap.add_argument("--green-model", default=GREEN_MODEL)
+     ap.add_argument("--out", required=True)
+     ap.add_argument("--output-dir", default="/tmp/green_work")
+-    ap.add_argument("--max-new-tokens", type=int, default=1024, help="fixed new-token cap (default; untruncated for GREEN)")
++    ap.add_argument("--max-new-tokens", type=int, default=2048, help="Upper bound, limited by space after full prompt")
+     ap.add_argument("--max-total", type=int, default=0, help=">0 replicates HF max_length TOTAL cap (A/B only)")
+     ap.add_argument("--repetition-penalty", type=float, default=1.0, help="1.0 = match the ORIGINAL GREEN protocol (was 1.1)")
+     ap.add_argument("--max-model-len", type=int, default=int(os.environ.get("MAX_MODEL_LEN", 4096)),
+@@ -140,7 +145,9 @@ def main():
+     # dump per-pair analyses for inspection (diff vs HF)
+     with open(Path(a.out).with_suffix(".analyses.jsonl"), "w") as f:
+         for v, sc, an in zip(vols, green_scores, scorer.completions):
+-            f.write(json.dumps({"volume_id": v, "green": float(sc), "analysis": an}) + "\n")
++            counts = scorer.compute_error_count(an)
++            f.write(json.dumps({"volume_id": v, "green": float(sc), "analysis": an,
++                                "matched": counts[-1], "significant": sum(counts[:-1])}) + "\n")
+     print(f"\nGREEN mean={mean:.4f} std={std:.4f} | {len(vols)} pairs in {dt:.0f}s ({dt/len(vols):.2f}s/pair)")
+     print(f"Wrote {a.out}")
+     sys.stdout.flush(); sys.stderr.flush()
