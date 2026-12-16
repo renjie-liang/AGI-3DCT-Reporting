@@ -25,7 +25,7 @@ In December 2026, we tested GPT-6.3 Astra on 100 chest CT scans from CT-RATE. Th
     <tr><td>Extractor-Based Matching</td><td>CE-F1</td><td align="right">57.04</td><td align="right">55.57</td></tr>
     <tr><td></td><td>CRG</td><td align="right">46.69</td><td align="right">46.39</td></tr>
     <tr><td></td><td>Label precision</td><td align="right">68.05</td><td align="right">63.08</td></tr>
-    <tr><td></td><td>Label recall</td><td align="right">54.01%</td><td align="right">56.75%</td></tr>
+    <tr><td></td><td>Label recall</td><td align="right">54.01</td><td align="right">56.75</td></tr>
     <tr><td></td><td>F1RadGraph (partial)</td><td align="right">10.65</td><td align="right">10.79</td></tr>
     <tr><td></td><td>RaTEScore</td><td align="right">56.88</td><td align="right">59.52</td></tr>
     <tr><td>LLM-as-Judge</td><td>GREEN</td><td align="right">23.36</td><td align="right">24.07</td></tr>

@@ -25,7 +25,7 @@
     <tr><td>临床信息提取与匹配</td><td>CE-F1</td><td align="right">57.04</td><td align="right">55.57</td></tr>
     <tr><td></td><td>CRG</td><td align="right">46.69</td><td align="right">46.39</td></tr>
     <tr><td></td><td>标签精确率</td><td align="right">68.05</td><td align="right">63.08</td></tr>
-    <tr><td></td><td>标签召回率</td><td align="right">54.01%</td><td align="right">56.75%</td></tr>
+    <tr><td></td><td>标签召回率</td><td align="right">54.01</td><td align="right">56.75</td></tr>
     <tr><td></td><td>F1RadGraph（部分匹配）</td><td align="right">10.65</td><td align="right">10.79</td></tr>
     <tr><td></td><td>RaTEScore</td><td align="right">56.88</td><td align="right">59.52</td></tr>
     <tr><td>大语言模型评判</td><td>GREEN</td><td align="right">23.36</td><td align="right">24.07</td></tr>
