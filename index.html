@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare report quality and computational efficiency for autonomous agents reading 3D chest CT scans.">
+  <title>AGI for 3D CT Report Generation · A Living Benchmark</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="results.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="./index.html">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 11 18 3l16 8-16 8z" fill="#b4efe2"/><path d="m2 17 16 8 16-8M2 23l16 8 16-8"/>
+      </svg>3D CT Reporting
+    </a>
+    <a href="#protocol">Protocol</a>
+    <a href="https://github.com/renjie-liang/AGI-3DCT-Reporting">GitHub ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <small>A living benchmark</small>
+      <h1>AGI for 3D CT Report Generation</h1>
+      <p id="cohort"></p>
+    </div>
+    <div class="toolbar">
+      <nav aria-label="View" id="views"></nav>
+      <a id="download" download="CT-RATE-aggregate.csv">↓ Download CSV</a>
+    </div>
+    <div class="filters"><strong id="model"></strong><div id="prompts" role="group" aria-label="Visible prompts"></div></div>
+    <noscript>Enable JavaScript to explore the results, or read the tables on GitHub.</noscript>
+    <section id="results" aria-label="Benchmark results"></section>
+    <p class="caption">Scores measure agreement with reference reports or automated labels. Structured prompt results are provisional pending radiologist review of the examples.</p>
+    <details id="protocol">
+      <summary>Evaluation protocol</summary>
+      <p>We selected one scan per patient from <a href="https://huggingface.co/datasets/ibrahimhamamci/CT-RATE">CT-RATE</a>: 40 at random and 60 to improve coverage of less common findings. Each prompt ran in a fresh session with access to the scan, Python and an image viewer. The agent chose the slices, planes and display settings.</p>
+      <p>The simple prompt requested Findings and Impression. The structured prompt added ten anatomical sections, instructions for reporting uncertainty and three examples from unrelated training scans.</p>
+      <p>We used overlapping RadBERT windows for CE-F1 and CRG. GREEN used full reports and up to 2,048 output tokens within a 4,096-token context. CT-FineBench and CRIMSON use GPT-6.3 Astra as judge, which may favor its own reports.</p>
+      <a href="https://github.com/renjie-liang/AGI-3DCT-Reporting#results">Full methods and paired intervals ↗</a>
+    </details>
+  </main>
+</body>
+</html>
