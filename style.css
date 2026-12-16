@@ -9,6 +9,10 @@ header .wrap{min-height:63px;font-size:14px}
 .brand svg{color:#65d6c0}
 a{color:var(--accent);text-decoration:none}
 header a{color:inherit}
+#language{border:1px solid #83abb5;color:white;border-radius:6px;padding:4px 10px;white-space:nowrap}
+#language:hover{background:#25495c;color:white}
+:lang(zh-CN) h1{font-family:system-ui,sans-serif;font-size:clamp(26px,3.6vw,42px);line-height:1.35}
+@media(max-width:460px){header .brand svg{display:none}header .wrap{flex-wrap:wrap;padding:9px 0}}
 a:hover{text-decoration:underline}
 .intro{padding:34px 0 26px}
 small{color:var(--accent);text-transform:uppercase;font:bold 12px/1.5 system-ui;letter-spacing:.14em}
