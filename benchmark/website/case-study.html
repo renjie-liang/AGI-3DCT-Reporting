@@ -5,120 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-zh="肺结节测量 · 三维 CT 报告生成">Measuring a pulmonary nodule · 3D CT Reporting</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="language.js"></script>
   <style>
     main.wrap{max-width:900px}
-    .comparison{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-    figure{margin:0;background:#102b3d;color:white;border-radius:10px;padding:18px}
-    figure svg{display:block;width:100%;max-height:288px}
-    figcaption{font-size:13px;color:#c6dce5}
-    h2{font-size:20px;margin:22px 0 8px}
-    .choices{display:grid;gap:8px;border:0;padding:0;margin:0}
-    legend{font-weight:600;margin-bottom:12px}
-    label{display:flex;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:7px;background:white;cursor:pointer}
-    header .wrap{flex-wrap:wrap}
-    label:has(:checked){background:var(--wash);border-color:var(--accent)}
-    input{accent-color:var(--accent)}
-    label b{margin-left:auto;white-space:nowrap}
-    output{display:block;margin-top:12px;min-height:48px;color:var(--muted)}
-    .methods{padding-top:18px;margin-top:20px;border-top:1px solid var(--line);font-size:13px}
-    .scan{margin-bottom:26px}
-    .images{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-    .images svg,.zoom{height:min(340px,38vw);max-height:none}
+    .intro{padding:24px 0 18px}
+    h1{font-size:clamp(26px,4vw,38px)}
+    figure{margin:0 0 20px;padding:16px;background:#102b3d;color:white;border-radius:10px}
+    .images,figcaption{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+    .images svg,.zoom{height:min(320px,38vw)}
     .zoom{position:relative;aspect-ratio:35/40}
     .zoom img{position:absolute;width:100%;height:100%}
-    .scan label{background:transparent;border:0;padding:0;margin-bottom:8px;color:white}
-    .scan label:has(:checked){background:transparent}
-    @media(max-width:620px){.images svg,.zoom{height:min(320px,75vw)}}
-    @media(max-width:700px){.comparison{grid-template-columns:1fr;gap:14px}label{padding:9px}}
+    figcaption{margin-top:12px;font-size:14px}
+    label{cursor:pointer}
+    input{accent-color:#007568}
+    .source{font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+    @media(max-width:580px){.images svg,.zoom{height:min(280px,75vw)}figcaption{gap:6px 12px}}
   </style>
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" data-local href="./index.html" data-zh="← 三维 CT 报告生成">← 3D CT Reporting</a>
-    <a href="https://github.com/renjie-liang/AGI-3DCT-Reporting">GitHub ↗</a>
+  <header><div class="wrap">
+    <a class="brand" data-local href="./index.html" data-zh="← 返回评测首页">← Back to benchmark</a>
     <button id="language">中文</button>
   </div></header>
   <main class="wrap">
     <div class="intro">
       <small data-zh="案例分析 01 · CT-RATE · GPT-6.3 Astra">Case study 01 · CT-RATE · GPT-6.3 Astra</small>
       <h1 data-zh="GPT 如何测量肺结节？">How did GPT measure a pulmonary nodule?</h1>
-      <p data-zh="使用结构化提示时，GPT 报告左肺下叶有一枚 &lt;strong&gt;9 × 6 mm&lt;/strong&gt; 的结节。我们复现了这一计算结果，但长径和宽度均比参考报告大 2 mm。">With the structured prompt, GPT reported a left lower lobe nodule measuring <strong>9 × 6 mm</strong>. We reproduced its calculation, but both dimensions were 2 mm larger than those in the reference report.</p>
     </div>
-    <figure class="scan">
+    <figure>
       <div class="images">
-        <svg viewBox="0 0 224 224" role="img" data-label-zh="胸部 CT 轴位局部图，绿色方框标出测量区域" aria-label="Axial chest CT crop with the selected region outlined in green">
+        <svg viewBox="0 0 224 224" role="img" data-label-zh="轴位 CT 局部图，绿框标出左肺下叶测量区域" aria-label="Axial CT crop with a left lower lobe region outlined in green">
           <image href="context.png" width="224" height="224"/>
           <rect x="95" y="92" width="35" height="40" fill="none" stroke="#42e8bd"/>
         </svg>
         <div class="zoom">
           <img src="roi.png" data-label-zh="左肺下叶局部放大图" alt="Enlarged left lower lobe region">
-          <img id="overlay" src="measurement.svg" data-label-zh="复现的测量区域和测量轴线" alt="Reconstructed mask and measurement axes">
+          <img id="overlay" src="measurement.svg" data-label-zh="复现的测量区域和轴线" alt="Reconstructed measurement mask and axes">
         </div>
       </div>
-      <label><input type="checkbox" id="toggle" checked><span data-zh="显示测量叠层">Show measurement overlay</span></label>
-      <figcaption><span data-zh="轴位 CT 局部图及放大图。叠层根据 GPT 的计算复现，并非放射科医生标注。">Axial CT crop and enlarged region. The overlay reconstructs GPT’s calculation, not a radiologist annotation.</span> <span style="color:#fdda85" data-zh="黄色：长径 8.70 mm。">Yellow: 8.70 mm long axis.</span> <span style="color:#7eeaff" data-zh="青色：垂直宽度 5.54 mm。">Cyan: 5.54 mm perpendicular width.</span></figcaption>
+      <figcaption>
+        <label><input type="checkbox" checked onchange="document.getElementById('overlay').hidden=!this.checked"> <span data-zh="显示测量叠层">Show measurement overlay</span></label>
+        <span style="color:#fdda85" data-zh="长径 8.70 mm">Long axis · 8.70 mm</span>
+        <span style="color:#7eeaff" data-zh="垂直宽度 5.54 mm">Width · 5.54 mm</span>
+      </figcaption>
     </figure>
-    <section class="comparison" aria-label="Compare reported dimensions" data-label-zh="对比报告中的尺寸">
-      <figure>
-        <svg viewBox="0 0 320 246" role="img" aria-labelledby="diagram-title">
-          <title id="diagram-title" data-zh="按同一比例绘制的尺寸对比示意图">Reported dimensions shown as ellipses on the same scale</title>
-          <defs><pattern id="grid" width="24" height="24" x="16" y="12" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#26475a"/></pattern></defs>
-          <rect width="320" height="222" fill="url(#grid)"/>
-          <ellipse id="shape" cx="160" cy="108" rx="108" ry="72" fill="#42daba" fill-opacity=".24" stroke="#64e9c9" stroke-width="2"/>
-          <ellipse cx="160" cy="108" rx="84" ry="48" fill="none" stroke="#fafafa" stroke-dasharray="5 4" stroke-width="1.8"/>
-          <path id="axes" d="M52 108H268M160 36V180" stroke="#a9f5e6" stroke-width="1.5"/>
-          <g fill="white" font-size="13" font-family="system-ui">
-            <text id="long" x="160" y="26" text-anchor="middle">9 mm</text>
-            <text id="short" x="275" y="113">6 mm</text>
-            <path d="M14 232H40" stroke="white" stroke-dasharray="5 4"/><text x="46" y="237" data-zh="参考报告">Reference</text>
-            <path d="M240 227v6h24v-6" stroke="white" fill="none"/><text x="270" y="237">1 mm</text>
-          </g>
-        </svg>
-        <figcaption data-zh="椭圆仅用于比较尺寸，不代表结节的实际轮廓或方向。">Size schematic only. The ellipses illustrate dimensions, not the nodule’s actual contour or orientation.</figcaption>
-      </figure>
-      <div>
-        <fieldset class="choices">
-          <legend data-zh="与参考报告对比">Compare with the reference</legend>
-          <label><input type="radio" name="source" value="7,4"><span data-zh="参考报告">Reference</span><b>7 × 4 mm</b></label>
-          <label><input type="radio" name="source" value="9,5"><span data-zh="简短提示">Simple prompt</span><b>9 × 5 mm</b></label>
-          <label><input type="radio" name="source" value="9,6" checked><span data-zh="结构化提示">Structured prompt</span><b>9 × 6 mm</b></label>
-          <label><input type="radio" name="source" value="8.70,5.54"><span data-zh="独立复算">Recalculation</span><b>8.70 × 5.54 mm</b></label>
-        </fieldset>
-        <output aria-live="polite" id="difference">Difference: +2 mm in length and +2 mm in width.</output>
-      </div>
-    </section>
-    <h2 data-zh="从像素到毫米">From pixels to millimeters</h2>
-    <p data-zh="在结构化提示会话中，GPT 在轴位切片上选取局部区域，经过高斯平滑后保留 CT 值高于 −400 HU 的像素。它找到相距最远的两个像素中心，以两点间距离为长径，再计算该区域在垂直方向上的投影宽度。">In the structured session, GPT selected a region on an axial slice, applied Gaussian smoothing and kept pixels above −400 HU. It found the two pixel centers farthest apart, then calculated the width of the selected region perpendicular to that line.</p>
-    <p data-zh="GPT 按每像素 0.377 mm 换算。我们使用原始 CT 的像素间距独立复算，得到 &lt;strong&gt;8.70 × 5.54 mm&lt;/strong&gt;。四舍五入到整数毫米后，与 GPT 报告中的数值一致。">GPT converted both distances using 0.377 mm per pixel. We repeated the calculation with the scan’s original pixel spacing and obtained <strong>8.70 × 5.54 mm</strong>. Rounding to whole millimeters gives the values in GPT’s report.</p>
-    <h2 data-zh="为什么与参考报告有差异？">Why did the measurements differ?</h2>
-    <p data-zh="从位置描述看，几份报告可能指向同一枚结节。但参考报告未注明切片及测量方向，因此无法确定差异是否来自选层、边界划定或其他因素。结节对应关系和测量结果尚待放射科医生核实。">The locations suggest the reports describe the same nodule. The reference does not identify the slice or measurement axes, so we cannot tell whether the difference comes from slice selection, boundary placement or another factor. A radiologist has not yet verified the match or the measurements.</p>
-    <p class="methods"><span data-zh="选择本例是因为计算过程可追溯，不能据此估计总体准确性。影像来源：">We selected this example for its traceable calculation, not as an estimate of overall accuracy. Cropped and windowed images from</span> <a href="https://huggingface.co/datasets/ibrahimhamamci/CT-RATE">CT-RATE</a> <span data-zh="（Hamamci 等），已获准展示经裁剪和调窗的局部图像。测量叠层与尺寸示意图由本研究制作。">(Hamamci et al.), shown with permission. The overlay and size schematic were added for this analysis.</span> <a data-local href="./index.html" data-zh="返回评测首页 →">Return to benchmark →</a></p>
+    <div class="panel scroll">
+      <table>
+        <thead><tr><th data-zh="来源">Source</th><th data-zh="报告尺寸">Reported size</th><th data-zh="与参考报告之差（长径、宽度）">Difference (length, width)</th></tr></thead>
+        <tbody>
+          <tr><td data-zh="参考报告">Reference</td><td>7 × 4 mm</td><td>—</td></tr>
+          <tr><td data-zh="简短提示">Simple prompt</td><td>9 × 5 mm</td><td>+2 mm, +1 mm</td></tr>
+          <tr><td data-zh="结构化提示">Structured prompt</td><td>9 × 6 mm</td><td>+2 mm, +2 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p data-zh="在结构化提示下，GPT 根据像素间距计算左肺下叶结节的长径和垂直宽度。我们复算得到 8.70 × 5.54 mm，取整后与 GPT 报告的 9 × 6 mm 一致。">With the structured prompt, GPT used pixel spacing to measure a left lower lobe nodule. Our recalculation gave 8.70 × 5.54 mm, which rounds to the reported 9 × 6 mm.</p>
+    <p data-zh="叠层展示的是 GPT 的计算结果，并非医生标注。是否为同一枚结节、测量是否准确，尚待放射科医生核实。">The overlay reproduces GPT’s calculation. A radiologist has not yet confirmed the nodule match or measurement accuracy.</p>
+    <p class="source"><span data-zh="局部影像经授权展示，来源：">Cropped images shown with permission from</span> <a href="https://huggingface.co/datasets/ibrahimhamamci/CT-RATE">CT-RATE</a> (Hamamci et al.).</p>
   </main>
-  <script src="language.js"></script>
-  <script>
-    const el = id => document.getElementById(id)
-    function toggleOverlay() {
-      el('overlay').hidden = !el('toggle').checked
-    }
-    el('toggle').addEventListener('change',toggleOverlay)
-    toggleOverlay()
-    function draw() {
-      const [length,width] = document.querySelector('input[name="source"]:checked').value.split(',')
-      const x = Number(length)*12, y = Number(width)*12
-      el('shape').setAttribute('rx',x)
-      el('shape').setAttribute('ry',y)
-      el('axes').setAttribute('d',`M${160-x} 108H${160+x}M160 ${108-y}V${108+y}`)
-      el('long').textContent = length+' mm'
-      el('short').textContent = width+' mm'
-      el('long').setAttribute('y',98-y)
-      el('short').setAttribute('x',167+x)
-      const decimals = length.includes('.') ? 2 : 0
-      const dl = (length-7).toFixed(decimals), dw = (width-4).toFixed(decimals)
-      el('difference').textContent = length === '7' ? t('Reference dimensions: 7 mm long and 4 mm wide.','参考报告：长径 7 mm，宽度 4 mm。') :
-        t(`Difference: +${dl} mm in length and +${dw} mm in width.`,`与参考报告相比，长径大 ${dl} mm，宽度大 ${dw} mm。`)
-    }
-    document.querySelector('.choices').addEventListener('change',draw)
-    document.addEventListener('benchmark-language',draw)
-    draw()
-  </script>
 </body>
 </html>
