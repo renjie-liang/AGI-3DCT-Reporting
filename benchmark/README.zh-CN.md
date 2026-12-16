@@ -7,11 +7,11 @@
 
 ## 评测结果
 
-[![简短提示与结构化提示：CE-F1 57.04 和 55.57；GREEN 23.36 和 24.07；CT-FineBench 35.69 和 35.57；CRIMSON 9.23 和 6.65；BLEU-1 25.11 和 34.46；每份报告耗时中位数 145 秒和 179 秒。](assets/timeline-zh.svg)](https://renjie-liang.github.io/AGI-3DCT-Reporting/)
+[![简短提示与结构化提示：CE-F1 57.04 和 55.57；GREEN 23.36 和 24.07；CT-FineBench 35.69 和 35.57；CRIMSON 9.23 和 6.65；BLEU-1 25.11 和 34.46；每份报告耗时中位数 145 秒和 179 秒。](assets/timeline-zh.svg)](https://renjie-liang.github.io/AGI-3DCT-Reporting/?lang=zh)
 
 2026 年 12 月，我们使用 CT-RATE 的 100 例胸部 CT 影像评测了 GPT-6.3 Astra。[简短提示](protocol/prompt.txt)要求 GPT 描述影像所见并总结诊断意见。[结构化提示](protocol/p2-chest-v2.txt)进一步要求按十个解剖分区撰写报告、说明不确定之处，并提供了三份示例报告。CT-FineBench 覆盖 95 例。
 
-[查看交互式图表 ↗](https://renjie-liang.github.io/AGI-3DCT-Reporting/)
+[查看交互式图表 ↗](https://renjie-liang.github.io/AGI-3DCT-Reporting/?lang=zh) · [案例分析：肺结节测量 ↗](https://renjie-liang.github.io/AGI-3DCT-Reporting/case-study.html?lang=zh)
 
 <details>
 <summary>报告质量</summary>

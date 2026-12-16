@@ -11,7 +11,7 @@
 
 In December 2026, we tested GPT-6.3 Astra on 100 chest CT scans from CT-RATE. The [simple prompt](benchmark/protocol/prompt.txt) asked GPT to describe its findings and summarize its conclusions. The [structured prompt](benchmark/protocol/p2-chest-v2.txt) added ten anatomical sections, guidance on reporting uncertainty and three example reports. CT-FineBench covers 95 scans.
 
-[Explore interactive results ↗](https://renjie-liang.github.io/AGI-3DCT-Reporting/)
+[Explore interactive results ↗](https://renjie-liang.github.io/AGI-3DCT-Reporting/) · [Case study: Measuring a pulmonary nodule ↗](https://renjie-liang.github.io/AGI-3DCT-Reporting/case-study.html)
 
 <details>
 <summary>Report quality</summary>
