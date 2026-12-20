@@ -2,113 +2,113 @@ const benchmark = {
   "model": "GPT-6.3 Astra",
   "dataset": "CT-RATE",
   "date": "December 2026",
-  "scans": 200,
+  "scans": 500,
   "metrics": [
     {
       "name": "CE-F1",
       "group": "Extractor-Based Matching",
-      "n": 200,
+      "n": 500,
       "values": [
-        "58.49",
-        "56.16"
+        "59.59",
+        "58.42"
       ],
       "unit": "points",
       "featured": true,
-      "note": "Windowed agreement across 18 labels. Structured − simple: −2.33 points (95% interval: −4.56 to −0.18)."
+      "note": "Windowed agreement across 18 labels. Structured − simple: −1.16 points (95% interval: −2.41 to +0.12)."
     },
     {
       "name": "CRG",
       "group": "Extractor-Based Matching",
-      "n": 200,
+      "n": 500,
       "values": [
-        "47.53",
-        "46.75"
+        "48.18",
+        "47.92"
       ],
       "unit": "points"
     },
     {
       "name": "Label precision",
       "group": "Extractor-Based Matching",
-      "n": 200,
+      "n": 500,
       "values": [
-        "70.08",
-        "64.69"
+        "71.17",
+        "66.33"
       ],
       "unit": "points"
     },
     {
       "name": "Label recall",
       "group": "Extractor-Based Matching",
-      "n": 200,
+      "n": 500,
       "values": [
-        "54.89",
-        "56.27"
+        "55.98",
+        "58.42"
       ],
       "unit": "points"
     },
     {
       "name": "F1RadGraph (partial)",
       "group": "Extractor-Based Matching",
-      "n": 200,
+      "n": 500,
       "values": [
-        "10.43",
-        "10.97"
+        "10.29",
+        "10.94"
       ],
       "unit": "points"
     },
     {
       "name": "RaTEScore",
       "group": "Extractor-Based Matching",
-      "n": 200,
+      "n": 500,
       "values": [
-        "57.50",
-        "59.92"
+        "57.27",
+        "59.77"
       ],
       "unit": "points"
     },
     {
       "name": "GREEN",
       "group": "LLM-as-Judge",
-      "n": 200,
+      "n": 500,
       "values": [
-        "23.96",
-        "24.44"
+        "23.99",
+        "25.71"
       ],
       "unit": "points",
       "featured": true,
-      "note": "Includes 33 judgments retried with adjusted decoding."
+      "note": "78 judgments required adjusted decoding, including two that needed a third attempt."
     },
     {
       "name": "CRIMSON",
       "group": "LLM-as-Judge",
-      "n": 189,
+      "n": 483,
       "values": [
-        "12.18",
-        "7.68"
+        "8.31",
+        "3.35"
       ],
       "unit": "points",
       "featured": true,
-      "note": "189 paired scans. Fourteen judgments failed validation after three attempts and were treated as missing."
+      "note": "483 paired scans. 21 judgments failed validation after three attempts and were treated as missing."
     },
     {
       "name": "CT-FineBench",
       "group": "LLM-as-Judge",
-      "n": 189,
+      "n": 469,
       "values": [
-        "35.35",
-        "35.01"
+        "36.29",
+        "36.82"
       ],
       "unit": "points",
       "featured": true,
-      "note": "All 189 scans with published questions · 4,784 questions per prompt."
+      "note": "All 469 scans with published questions · 11,856 questions per prompt."
     },
     {
       "name": "BLEU-1",
       "group": "Text Similarity",
-      "n": 200,
+      "n": 500,
       "values": [
-        "24.53",
-        "34.01"
+        "25.17",
+        "34.44"
       ],
       "unit": "points",
       "featured": true,
@@ -117,80 +117,80 @@ const benchmark = {
     {
       "name": "BLEU-2",
       "group": "Text Similarity",
-      "n": 200,
+      "n": 500,
       "values": [
-        "11.84",
-        "16.53"
+        "12.22",
+        "16.82"
       ],
       "unit": "points"
     },
     {
       "name": "BLEU-3",
       "group": "Text Similarity",
-      "n": 200,
+      "n": 500,
       "values": [
-        "5.16",
-        "7.33"
+        "5.40",
+        "7.48"
       ],
       "unit": "points"
     },
     {
       "name": "BLEU-4",
       "group": "Text Similarity",
-      "n": 200,
+      "n": 500,
       "values": [
-        "2.28",
-        "3.36"
+        "2.44",
+        "3.50"
       ],
       "unit": "points"
     },
     {
       "name": "METEOR",
       "group": "Text Similarity",
-      "n": 200,
+      "n": 500,
       "values": [
-        "13.89",
-        "17.61"
+        "14.17",
+        "17.66"
       ],
       "unit": "points"
     },
     {
       "name": "ROUGE-L",
       "group": "Text Similarity",
-      "n": 200,
+      "n": 500,
       "values": [
-        "12.78",
-        "13.61"
+        "12.85",
+        "13.63"
       ],
       "unit": "points"
     },
     {
       "name": "CIDEr",
       "group": "Text Similarity",
-      "n": 200,
+      "n": 500,
       "values": [
-        "0.23",
-        "0.72"
+        "0.21",
+        "0.71"
       ],
       "unit": "points"
     },
     {
       "name": "BERTScore F1",
       "group": "Text Similarity",
-      "n": 200,
+      "n": 500,
       "values": [
-        "83.54",
-        "83.65"
+        "83.57",
+        "83.64"
       ],
       "unit": "points"
     },
     {
       "name": "Time",
       "group": "Median per report",
-      "n": 200,
+      "n": 500,
       "values": [
-        "144",
-        "177"
+        "133",
+        "159"
       ],
       "unit": "seconds",
       "featured": true,
@@ -199,7 +199,7 @@ const benchmark = {
     {
       "name": "Image attachments",
       "group": "Median per report",
-      "n": 200,
+      "n": 500,
       "values": [
         "16",
         "22"
@@ -209,7 +209,7 @@ const benchmark = {
     {
       "name": "Tool calls",
       "group": "Median per report",
-      "n": 200,
+      "n": 500,
       "values": [
         "25",
         "33"
@@ -218,41 +218,41 @@ const benchmark = {
     },
     {
       "name": "read",
-      "group": "Total calls across 200 reports",
-      "n": 200,
+      "group": "Total calls across 500 reports",
+      "n": 500,
       "values": [
-        "3219",
-        "4453"
+        "8031",
+        "11075"
       ],
       "unit": "count"
     },
     {
       "name": "shell",
-      "group": "Total calls across 200 reports",
-      "n": 200,
+      "group": "Total calls across 500 reports",
+      "n": 500,
       "values": [
-        "1478",
-        "1920"
+        "3656",
+        "4739"
       ],
       "unit": "count"
     },
     {
       "name": "patch",
-      "group": "Total calls across 200 reports",
-      "n": 200,
+      "group": "Total calls across 500 reports",
+      "n": 500,
       "values": [
-        "465",
-        "414"
+        "1218",
+        "1087"
       ],
       "unit": "count"
     },
     {
       "name": "All tools",
-      "group": "Total calls across 200 reports",
-      "n": 200,
+      "group": "Total calls across 500 reports",
+      "n": 500,
       "values": [
-        "5162",
-        "6787"
+        "12905",
+        "16901"
       ],
       "unit": "count"
     }
