@@ -14,7 +14,7 @@ Each attempt was limited to 600 seconds, 80 tool calls and 48 returned image att
 From `benchmark/code` in a private workspace, install pandas 2.2.2, SciPy 1.11.4,
 NumPy 1.26 and `huggingface_hub`. Obtain CT-RATE access and authenticate with Hugging Face.
 Run `python select_ctrate.py --download` and then `python select_subset.py`.
-The second command verifies the frozen hybrid cohort before writing the 200 rows
+The second command verifies the frozen hybrid cohort before writing the 500 rows
 to `results/validation_hybrid/subset.csv`. Keep `data/` and `results/` private.
 
 ## Scoring details
@@ -23,13 +23,16 @@ We compared predictions against the same English reports and 18 automated CT-RAT
 CE-F1 weights each label by its positive case count. CRG uses pooled error counts.
 BERTScore used 510-token chunks and RaTEScore used complete entities.
 We averaged CT-FineBench answers within reports, then weighted reports equally.
-CT-FineBench covered 189 scans with 4,784 questions per prompt.
-CRIMSON yielded 193 valid simple and 193 valid structured scores. Fourteen judgments
-failed validation after three attempts. We compared only the 189 complete pairs.
-The two metrics share 178 scans. The CE-F1 interval uses 2,000 paired bootstrap
-replicates stratified by collection batch and sampling arm.
-Some sessions in the first half ran concurrently; the rest ran sequentially.
-This may affect timing. Session-level activities can overlap, including rendering
+CT-FineBench covered 469 scans with 11,856 questions per prompt.
+CRIMSON yielded 491 valid simple and 488 valid structured scores. Twenty-one judgments
+failed validation after three attempts. We compared only the 483 complete pairs.
+The two metrics share 452 scans. The CE-F1 interval uses 2,000 paired bootstrap
+replicates stratified by sampling arm (200 random, 300 enriched; seed 2026).
+Time measures elapsed seconds from dispatch to completion. Some sessions in the
+first 100 scans ran concurrently. Subsequent sessions ran sequentially.
+OpenCode changed from 2.5.1 to 2.6.4 for the last 169 reports, with a change
+of account. This may affect timing. The behavior audit covers the first 200 scans.
+Session-level activities can overlap, including rendering
 and numerical analysis in the same command.
 Each attachment may contain multiple slices. The original translated examples may contain
 translation artifacts.
@@ -38,6 +41,7 @@ translation artifacts.
 
 Apply [the evaluation patch](../code/cheapct-green.patch) to
 [CheapCT](https://github.com/renjie-liang/CheapCT/tree/ed337d06e8fc0361ea1602cfbf98fab862620a83).
-We removed the 300-word cap per report. The first pass yielded 172 complete pairs.
-We retried 26 early stops with a 64-token minimum and seven length-limit failures
-with a repetition penalty of 1.05. The reported scores cover all 200 pairs.
+We removed the 300-word cap per report. The first pass yielded 428 complete pairs.
+We retried 65 invalid stop responses with a 64-token minimum and 13 length-limit
+failures with a repetition penalty of 1.05. The two remaining failures received
+a third attempt with a repetition penalty of 1.10. The scores cover all 500 pairs.

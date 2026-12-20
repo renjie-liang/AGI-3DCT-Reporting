@@ -3,13 +3,13 @@
 <p align="center"><a href="../README.md">English</a> · <strong>简体中文</strong></p>
 
 > [!NOTE]
-> GPT-6.3 Astra 自主阅读了 200 例三维胸部 CT 影像，每例分别使用两种提示，共生成 400 份放射学报告。两种提示下，每份报告的耗时中位数均不到 3 分钟。我们将用同一批影像对比 GPT 与领域先进专用模型的表现。
+> GPT-6.3 Astra 自主阅读了 500 例三维胸部 CT 影像，每例分别使用两种提示，共生成 1,000 份放射学报告。两种提示下，每份报告的耗时中位数均不到 3 分钟。我们将用同一批影像对比 GPT 与领域先进专用模型的表现。
 
 ## 评测结果
 
-[![简短提示与结构化提示：CE-F1 58.49 和 56.16；GREEN 23.96 和 24.44；CT-FineBench 35.35 和 35.01；CRIMSON 12.18 和 7.68；BLEU-1 24.53 和 34.01；每份报告耗时中位数 144 秒和 177 秒。](assets/timeline-zh.svg)](https://renjie-liang.github.io/AGI-3DCT-Reporting/?lang=zh)
+[![简短提示与结构化提示：CE-F1 59.59 和 58.42；GREEN 23.99 和 25.71；CT-FineBench 36.29 和 36.82；CRIMSON 8.31 和 3.35；BLEU-1 25.17 和 34.44；每份报告耗时中位数 133 秒和 159 秒。](assets/timeline-zh.svg)](https://renjie-liang.github.io/AGI-3DCT-Reporting/?lang=zh)
 
-2026 年 12 月，我们使用 CT-RATE 的 200 例胸部 CT 影像评测了 GPT-6.3 Astra。[简短提示](protocol/prompt.txt)要求 GPT 描述影像所见并总结诊断意见。[结构化提示](protocol/p2-chest-v2.txt)进一步要求按十个解剖分区撰写报告、说明不确定之处，并提供了三份示例报告。CT-FineBench 和 CRIMSON 各覆盖 189 例，其中 178 例重合。
+2026 年 12 月，我们使用 CT-RATE 的 500 例胸部 CT 影像评测了 GPT-6.3 Astra。[简短提示](protocol/prompt.txt)要求 GPT 描述影像所见并总结诊断意见。[结构化提示](protocol/p2-chest-v2.txt)进一步要求按十个解剖分区撰写报告、说明不确定之处，并提供了三份示例报告。CT-FineBench 和 CRIMSON 分别覆盖 469 例和 483 例，其中 452 例重合。
 
 [查看交互式图表 ↗](https://renjie-liang.github.io/AGI-3DCT-Reporting/?lang=zh) · [案例分析：肺结节测量 ↗](https://renjie-liang.github.io/AGI-3DCT-Reporting/case-study.html?lang=zh)
 
@@ -22,23 +22,23 @@
     <tr><th align="left">类别</th><th align="left">指标</th><th>简短提示</th><th>结构化提示</th></tr>
   </thead>
   <tbody>
-    <tr><td>临床信息提取与匹配</td><td>CE-F1</td><td align="right">58.49</td><td align="right">56.16</td></tr>
-    <tr><td></td><td>CRG</td><td align="right">47.53</td><td align="right">46.75</td></tr>
-    <tr><td></td><td>标签精确率</td><td align="right">70.08</td><td align="right">64.69</td></tr>
-    <tr><td></td><td>标签召回率</td><td align="right">54.89</td><td align="right">56.27</td></tr>
-    <tr><td></td><td>F1RadGraph（部分匹配）</td><td align="right">10.43</td><td align="right">10.97</td></tr>
-    <tr><td></td><td>RaTEScore</td><td align="right">57.50</td><td align="right">59.92</td></tr>
-    <tr><td>大语言模型评判</td><td>GREEN</td><td align="right">23.96</td><td align="right">24.44</td></tr>
-    <tr><td></td><td>CRIMSON（189 例配对）</td><td align="right">12.18</td><td align="right">7.68</td></tr>
-    <tr><td></td><td>CT-FineBench（189 例）</td><td align="right">35.35</td><td align="right">35.01</td></tr>
-    <tr><td>文本相似度</td><td>BLEU-1</td><td align="right">24.53</td><td align="right">34.01</td></tr>
-    <tr><td></td><td>BLEU-2</td><td align="right">11.84</td><td align="right">16.53</td></tr>
-    <tr><td></td><td>BLEU-3</td><td align="right">5.16</td><td align="right">7.33</td></tr>
-    <tr><td></td><td>BLEU-4</td><td align="right">2.28</td><td align="right">3.36</td></tr>
-    <tr><td></td><td>METEOR</td><td align="right">13.89</td><td align="right">17.61</td></tr>
-    <tr><td></td><td>ROUGE-L</td><td align="right">12.78</td><td align="right">13.61</td></tr>
-    <tr><td></td><td>CIDEr</td><td align="right">0.23</td><td align="right">0.72</td></tr>
-    <tr><td></td><td>BERTScore F1</td><td align="right">83.54</td><td align="right">83.65</td></tr>
+    <tr><td>临床信息提取与匹配</td><td>CE-F1</td><td align="right">59.59</td><td align="right">58.42</td></tr>
+    <tr><td></td><td>CRG</td><td align="right">48.18</td><td align="right">47.92</td></tr>
+    <tr><td></td><td>标签精确率</td><td align="right">71.17</td><td align="right">66.33</td></tr>
+    <tr><td></td><td>标签召回率</td><td align="right">55.98</td><td align="right">58.42</td></tr>
+    <tr><td></td><td>F1RadGraph（部分匹配）</td><td align="right">10.29</td><td align="right">10.94</td></tr>
+    <tr><td></td><td>RaTEScore</td><td align="right">57.27</td><td align="right">59.77</td></tr>
+    <tr><td>大语言模型评判</td><td>GREEN</td><td align="right">23.99</td><td align="right">25.71</td></tr>
+    <tr><td></td><td>CRIMSON（483 例配对）</td><td align="right">8.31</td><td align="right">3.35</td></tr>
+    <tr><td></td><td>CT-FineBench（469 例）</td><td align="right">36.29</td><td align="right">36.82</td></tr>
+    <tr><td>文本相似度</td><td>BLEU-1</td><td align="right">25.17</td><td align="right">34.44</td></tr>
+    <tr><td></td><td>BLEU-2</td><td align="right">12.22</td><td align="right">16.82</td></tr>
+    <tr><td></td><td>BLEU-3</td><td align="right">5.40</td><td align="right">7.48</td></tr>
+    <tr><td></td><td>BLEU-4</td><td align="right">2.44</td><td align="right">3.50</td></tr>
+    <tr><td></td><td>METEOR</td><td align="right">14.17</td><td align="right">17.66</td></tr>
+    <tr><td></td><td>ROUGE-L</td><td align="right">12.85</td><td align="right">13.63</td></tr>
+    <tr><td></td><td>CIDEr</td><td align="right">0.21</td><td align="right">0.71</td></tr>
+    <tr><td></td><td>BERTScore F1</td><td align="right">83.57</td><td align="right">83.64</td></tr>
   </tbody>
 </table>
 
@@ -53,13 +53,13 @@
     <tr><th align="left">类别</th><th align="left">指标</th><th>简短提示</th><th>结构化提示</th></tr>
   </thead>
   <tbody>
-    <tr><td>每份报告的中位数</td><td>耗时</td><td align="right">144 秒</td><td align="right">177 秒</td></tr>
+    <tr><td>每份报告的中位数</td><td>耗时</td><td align="right">133 秒</td><td align="right">159 秒</td></tr>
     <tr><td></td><td>图像附件数</td><td align="right">16</td><td align="right">22</td></tr>
     <tr><td></td><td>工具调用次数</td><td align="right">25</td><td align="right">33</td></tr>
-    <tr><td>200 份报告的调用总次数</td><td><code>read</code></td><td align="right">3,219</td><td align="right">4,453</td></tr>
-    <tr><td></td><td><code>shell</code></td><td align="right">1,478</td><td align="right">1,920</td></tr>
-    <tr><td></td><td><code>patch</code></td><td align="right">465</td><td align="right">414</td></tr>
-    <tr><td></td><td>全部工具</td><td align="right">5,162</td><td align="right">6,787</td></tr>
+    <tr><td>500 份报告的调用总次数</td><td><code>read</code></td><td align="right">8,031</td><td align="right">11,075</td></tr>
+    <tr><td></td><td><code>shell</code></td><td align="right">3,656</td><td align="right">4,739</td></tr>
+    <tr><td></td><td><code>patch</code></td><td align="right">1,218</td><td align="right">1,087</td></tr>
+    <tr><td></td><td>全部工具</td><td align="right">12,905</td><td align="right">16,901</td></tr>
   </tbody>
 </table>
 
@@ -70,7 +70,7 @@ GPT 使用 `read` 查看图像和文件，使用 `shell` 处理 CT 数据并生�
 <details>
 <summary>智能体行为</summary>
 
-GPT-6.3 Astra 如何阅片？下表统计每种提示下的 200 次会话中，有多少次出现了相应行为。同一次会话可计入多行。
+GPT-6.3 Astra 如何阅片？行为分析仅覆盖前 200 例。下表统计每种提示下的 200 次会话中，有多少次出现了相应行为。同一次会话可计入多行。
 
 | 阅片行为 | 简短提示 | 结构化提示 |
 |:---|---:|---:|
@@ -90,11 +90,11 @@ GPT-6.3 Astra 如何阅片？下表统计每种提示下的 200 次会话中，�
 <details>
 <summary>评测方案</summary>
 
-我们从 [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE) 中随机抽取 80 例，另选 120 例以覆盖较少见的影像表现，每位患者仅纳入一次检查。每例检查的两种提示分别在[独立会话](protocol/pilot-run.md#session-instructions)中运行，GPT 自主选择影像视图，无法查看参考报告。
+我们从 [CT-RATE](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE) 中随机抽取 200 例，另选 300 例以覆盖较少见的影像表现，每位患者仅纳入一次检查。每例检查的两种提示分别在[独立会话](protocol/pilot-run.md#session-instructions)中运行，GPT 自主选择影像视图，无法查看参考报告。
 
 - **CE-F1 和 [CRG](https://arxiv.org/abs/2505.17167)：** [RadBERT](https://doi.org/10.1148/ryai.210258) 每次读取 510 个正文词元，相邻窗口重叠 64 个。任一窗口预测概率达到 0.5，即判该标签为阳性。
 - **[GREEN](https://aclanthology.org/2024.findings-emnlp.21/)：** 保留报告全文，在 4,096 个词元的上下文内，将输出上限从 1,024 提高至 2,048 个词元。首次评分失败的报告均已重评。
-- **[CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) 和 [CRIMSON](https://arxiv.org/abs/2603.06183)：** 前者覆盖有公开问题的 189 例，后者纳入两种提示均获有效评分的 189 例。两者均由 GPT-6.3 Astra 评分，可能偏向自身生成的报告。
+- **[CT-FineBench](https://huggingface.co/datasets/csyrf/CT-FineBench) 和 [CRIMSON](https://arxiv.org/abs/2603.06183)：** 前者覆盖有公开问题的 469 例，后者纳入两种提示均获有效评分的 483 例。两者均由 GPT-6.3 Astra 评分，可能偏向自身生成的报告。
 
 评分反映与参考报告或标签的一致性，不代表诊断准确率。翻译示例尚待放射科医生审核，结构化提示结果为初步结果。
 
